@@ -1407,6 +1407,42 @@ img {
   text-underline-offset: 3px;
 }
 
+.policy-section a {
+  color: var(--color-lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.deletion-page {
+  padding-bottom: 100px;
+}
+
+.deletion-content {
+  max-width: 800px;
+  margin: 54px auto 0;
+}
+
+.deletion-content ol {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+.deletion-content li::marker {
+  color: var(--color-lime);
+}
+
+.deletion-button {
+  margin-top: 22px;
+}
+
+.deletion-back {
+  margin-top: 36px;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;

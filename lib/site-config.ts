@@ -22,8 +22,8 @@ export const siteConfig = {
   description:
     "Independent minds. Creative worlds. Unforgettable experiences. RoA Interactive makes games designed to bring people together.",
   url: "https://roa.co.in",
-  contactEmail: "",
-  legalEntity: "[Confirm the legal entity responsible for RoA Interactive]",
+  contactEmail: "support@roa.co.in",
+  legalEntity: "RoA Interactive (individual / sole proprietorship)",
   privacyPolicyLastUpdated: "15 December 2026",
   socials: [] as ConfiguredLink[],
 };

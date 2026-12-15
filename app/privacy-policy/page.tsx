@@ -4,9 +4,32 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = createPageMetadata(
   "Privacy Policy",
-  "Read the RoA Interactive privacy policy draft for the website and Move Your Butt.",
+  "Read the RoA Interactive privacy policy for the website and Move Your Butt.",
   "/privacy-policy/",
 );
+
+function renderLinkedText(text: string) {
+  const parts = text.split(/(https?:\/\/[^\s]+|support@roa\.co\.in)/g);
+
+  return parts.map((part, index) => {
+    if (/^https?:\/\//.test(part)) {
+      const href = part.replace(/[),.]$/, "");
+      return (
+        <a key={index} href={href} target="_blank" rel="noreferrer">
+          {part}
+        </a>
+      );
+    }
+    if (part === "support@roa.co.in") {
+      return (
+        <a key={index} href="mailto:support@roa.co.in">
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
 
 export default function PrivacyPolicyPage() {
   return (
@@ -30,20 +53,6 @@ export default function PrivacyPolicyPage() {
         </div>
       </header>
 
-      <div className="privacy-draft-notice" role="note">
-        <span className="draft-mark" aria-hidden="true">
-          !
-        </span>
-        <div>
-          <strong>Draft — requires verification before publication</strong>
-          <p>
-            Game services, data practices, legal publisher details, and contact
-            information have not been confirmed. Complete this notice against
-            the shipped game and its actual integrations before release.
-          </p>
-        </div>
-      </div>
-
       <div className="privacy-layout">
         <nav className="privacy-index" aria-label="Privacy policy sections">
           <p className="eyebrow">On this page</p>
@@ -55,9 +64,9 @@ export default function PrivacyPolicyPage() {
         </nav>
         <article className="privacy-content">
           <p className="privacy-intro">
-            This document is a structured working draft, not a statement that
-            any particular SDK or data practice is in use. The responsible
-            publisher must confirm each section before the game is released.
+            This policy explains the data practices identified in the current
+            Move Your Butt implementation and the associated RoA Interactive
+            website.
           </p>
           {privacyPolicySections.map((section, index) => (
             <section
@@ -67,7 +76,7 @@ export default function PrivacyPolicyPage() {
             >
               <h2>{section.title}</h2>
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>{renderLinkedText(paragraph)}</p>
               ))}
               {section.bullets && (
                 <ul>
